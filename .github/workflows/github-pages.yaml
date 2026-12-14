@@ -24,14 +24,21 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
+
       - name: Build site
         run: sh ci/build.sh
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: output
+
+      - name: Wait 10 seconds
+        run: sleep 10
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
